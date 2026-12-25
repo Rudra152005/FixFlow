@@ -206,12 +206,18 @@ You can also test all REST endpoints in **Postman** by importing the routes docu
 
 ## 10. Screenshots
 
-Add captured UI screenshots of the Student, Technician, and Admin dashboards inside the `screenshots/` directory and link them here before final submission:
+### Login & Student Registration
+![Login Screen](screenshots/login.png)
+![Student Registration](screenshots/register.png)
 
-- `screenshots/student-dashboard.png` *(Pending manual browser capture)*
-- `screenshots/report-issue-duplicate-check.png` *(Pending manual browser capture)*
-- `screenshots/technician-dashboard.png` *(Pending manual browser capture)*
-- `screenshots/admin-analytics.png` *(Pending manual browser capture)*
+### Student Dashboard
+![Student Dashboard](screenshots/student-dashboard.png)
+
+### Technician Workspace
+![Technician Dashboard](screenshots/technician-dashboard.png)
+
+### Admin Analytics Dashboard
+![Admin Analytics Dashboard](screenshots/admin-analytics.png)
 
 ---
 
