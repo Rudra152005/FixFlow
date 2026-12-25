@@ -2,7 +2,7 @@ import http from 'http';
 import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import app from './app.js';
-import env, { validateRequiredEnv } from './config/env.js';
+import env, { getAllowedOrigins, validateRequiredEnv } from './config/env.js';
 import connectDB from './config/db.js';
 import { setSocketServer } from './services/notificationService.js';
 
@@ -14,7 +14,7 @@ const startServer = async () => {
 
   const io = new Server(server, {
     cors: {
-      origin: env.clientUrl,
+      origin: getAllowedOrigins(),
       credentials: true,
     },
   });

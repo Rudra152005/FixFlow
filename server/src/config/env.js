@@ -16,6 +16,25 @@ const env = {
   },
 };
 
+export const getAllowedOrigins = () => {
+  const configured = (env.clientUrl || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  if (env.nodeEnv !== 'production') {
+    const devDefaults = [
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:5174',
+      'http://127.0.0.1:5174',
+    ];
+    return Array.from(new Set([...configured, ...devDefaults]));
+  }
+
+  return configured;
+};
+
 export const validateRequiredEnv = () => {
   const missing = [];
   if (!env.mongoUri) missing.push('MONGO_URI');

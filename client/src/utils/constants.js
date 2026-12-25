@@ -51,5 +51,9 @@ export const formatRelativeTime = (dateValue) => {
 };
 
 export const getErrorMessage = (error, fallback = 'Something went wrong.') => {
+  if (error?.code === 'ERR_NETWORK' || (!error?.response && error?.message === 'Network Error')) {
+    const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+    return `Cannot reach the FixFlow backend (${apiBase}). Start the server on port 5000 and try again.`;
+  }
   return error?.response?.data?.message || error?.message || fallback;
 };
